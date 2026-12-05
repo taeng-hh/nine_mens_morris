@@ -4,7 +4,7 @@
 나인 멘스 모리스(Nine Men's Morris)는 말을 놓고 옮기면서, 연결된 한 줄에 자기 말 세 개를 놓아 **밀**을 만드는 보드게임입니다. 이 프로젝트는 Python과 Streamlit으로 만든 웹 게임으로, 같은 화면에서 번갈아 두는 **로컬 2인 대전**과 **AI 대전**을 지원합니다. AI는 앱이 실행되는 환경에서 수를 계산하므로 API 키가 필요 없습니다.
 
 ## streamlit 배포 링크
-배포 링크 추출 후 추가 예정
+[나인 멘스 모리스 플레이 하기] : https://ninemensmorris-thebraingame-2026.streamlit.app/
 
 ## 플레이 방법
 
