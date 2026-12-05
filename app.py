@@ -233,6 +233,7 @@ def start_game(mode, difficulty, human):
         human=human,
         selected=None,
         pending=None,
+        result_acknowledged=False,
         history=Counter({position_key(state): 1}),
         elapsed={1: 0.0, 2: 0.0},
         turn_started=None if st.session_state.get("rules_open", False) else monotonic(),
@@ -347,6 +348,15 @@ RULES = (
              label="같은 보드 상태가 반복되는 경우를 설명하는 예시 배치입니다."),
     ),
 )
+
+
+@st.dialog("게임 결과", dismissible=False)
+def show_winner(victor):
+    piece = "●" if victor == 1 else "○"
+    st.subheader(f"{piece} {NAMES[victor]} 승리!")
+    if st.button("확인", type="primary", key="confirm_winner"):
+        st.session_state.result_acknowledged = True
+        st.rerun()
 
 
 @st.dialog("게임 규칙", dismissible=False)
@@ -538,6 +548,10 @@ def show_match():
 
     if data.rules_open:
         show_rules()
+        return
+
+    if victor and not data.get("result_acknowledged", False):
+        show_winner(victor)
         return
 
     if ai_turn:
