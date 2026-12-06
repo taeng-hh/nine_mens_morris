@@ -368,12 +368,13 @@ def show_rules():
     st.write(description)
     st.write(example_note)
 
-    previous, progress, following = st.columns([2, 1, 2], vertical_alignment="center")
+    previous, progress, following, confirm = st.columns([2, 1, 2, 2], vertical_alignment="center")
     previous.button("← 이전", disabled=slide == 0, on_click=change_slide, args=(-1,))
     progress.caption(f"{slide + 1} / {len(RULES)}")
-    if slide < len(RULES) - 1:
-        following.button("다음 →", type="primary", on_click=change_slide, args=(1,))
-    elif following.button("게임 시작", type="primary"):
+    following.button(
+        "다음 →", disabled=slide == len(RULES) - 1, on_click=change_slide, args=(1,)
+    )
+    if confirm.button("확인", type="primary", help="규칙을 닫고 게임을 시작합니다."):
         st.session_state.rules_open = False
         st.session_state.turn_started = monotonic()
         st.rerun()
@@ -486,6 +487,8 @@ def show_match():
 
     st.page_link(home_page, label="← 처음으로")
     st.title(data.mode)
+    if st.button("다시하기", disabled=data.rules_open):
+        start_game(data.mode, data.difficulty, data.human)
 
     with st.sidebar:
         st.header("게임 설정")
